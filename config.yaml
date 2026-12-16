@@ -1,0 +1,11 @@
+
+fall_detection:
+  upright_angle_threshold: 35
+  horizontal_angle_threshold: 60
+  horizontal_aspect_ratio_threshold: 1.1
+  hip_drop_threshold: 0.6
+  angle_jump_threshold: 40
+  confirmation_duration: 1.5
+  recovery_duration: 3.0
+  alert_cooldown: 60
+  track_timeout: 5
