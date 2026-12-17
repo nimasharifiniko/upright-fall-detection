@@ -9,3 +9,5 @@ fall_detection:
   recovery_duration: 3.0
   alert_cooldown: 60
   track_timeout: 5
+pose:
+  imgsz: 640
