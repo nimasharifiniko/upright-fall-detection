@@ -88,7 +88,7 @@ def _to_numpy(value: Any) -> np.ndarray:
         value = value.cpu()
     if hasattr(value, "numpy"):
         value = value.numpy()
-    return np.array(value, dtype=np.float32)
+    return np.array(value, dtype=np.float32)  # np.array copies, so no shared memory
 
 
 def _parse_result(result: Any) -> list[Person]:
@@ -112,8 +112,8 @@ def _parse_result(result: Any) -> list[Person]:
         )
     if not (len(ids) == len(xyxy) == len(keypoints)):
         raise PoseResultError(
-            f"Mismatched counts: {len(ids)} ids, "
-            f"{len(xyxy)} boxes, {len(keypoints)} keypoint sets."
+            f"Mismatched counts: {len(ids)} ids, {len(xyxy)} boxes, "
+            f"{len(keypoints)} keypoint sets."
         )
 
     return [
@@ -152,6 +152,8 @@ class PoseTracker:
     ) -> None:
         self.imgsz = load_imgsz(config_path)
         if model is None:
+            # Imported here so tests and tools that inject a model never load
+            # ultralytics / torch.
             from ultralytics import YOLO
 
             model = YOLO(model_name)
