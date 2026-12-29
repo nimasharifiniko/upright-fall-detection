@@ -42,6 +42,8 @@ def _as_file(photo_path: Path | str | None) -> Path | None:
 
 
 class TelegramNotifier(Notifier):
+    requires_photo = True
+
     def __init__(self, env_file: Path | None = ENV_FILE) -> None:
         if env_file is not None and env_file.is_file():
             load_dotenv(env_file)

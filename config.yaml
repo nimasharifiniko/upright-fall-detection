@@ -11,3 +11,14 @@ fall_detection:
   track_timeout: 5
 pose:
   imgsz: 640
+
+alerts:
+  sms:
+    provider: mock
+    gsm:
+      port: COM3
+      baudrate: 115200
+      response_timeout: 30
+    twilio:
+      timeout: 10
+  retry_delays: [1, 3]
